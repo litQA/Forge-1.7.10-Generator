@@ -27,6 +27,8 @@ First A-batch vertical slice for the Forge 1.7.10 generator:
 - `gradle check jar` passes.
 - The generator validator reports one generator, three YAML documents and four
   FreeMarker templates with no errors.
+- The FreeMarker render smoke test produces the mod class, item registry,
+  item class and `mcmod.info` from a mock workspace model.
 - The plugin archive contains `plugin.json` and the `forge-1.7.10` generator
   resources.
 - Real MCreator workspace creation and client launch still need to be tested on

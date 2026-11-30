@@ -1,6 +1,6 @@
 name: Forge for @minecraft (@buildfileversion)
 status: dev
-buildfileversion: 1.7.10-10.13.4.1614
+buildfileversion: 10.13.4.1614
 
 gradle:
   run_client: runClient

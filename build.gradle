@@ -71,6 +71,17 @@ tasks.register('validateGenerator', JavaExec) {
     jvmArgs '-Dfile.encoding=UTF-8'
 }
 
+tasks.register('renderSmoke', JavaExec) {
+    group = 'verification'
+    description = 'Renders the generator templates with a mock MCreator model.'
+    dependsOn tasks.named('validatorClasses')
+    classpath = sourceSets.validator.runtimeClasspath
+    mainClass = 'net.litqa.generator.forge1710.validator.RenderSmoke'
+    args layout.projectDirectory.dir('src/main/resources/forge-1.7.10/templates').asFile.absolutePath,
+            layout.buildDirectory.dir('render-smoke').get().asFile.absolutePath
+    jvmArgs '-Dfile.encoding=UTF-8'
+}
+
 tasks.named('check') {
-    dependsOn 'validateGenerator'
+    dependsOn 'validateGenerator', 'renderSmoke'
 }

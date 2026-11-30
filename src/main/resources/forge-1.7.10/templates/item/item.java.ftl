@@ -17,7 +17,11 @@ public class ${name}Item extends Item {
 
     public ${name}Item() {
         setUnlocalizedName("${modid}.${registryname}");
+        <#if data.texture?has_content>
+        setTextureName("${data.texture.namespace()}:${data.texture.name()}");
+        <#else>
         setTextureName("${modid}:${registryname}");
+        </#if>
         setCreativeTab(CreativeTabs.tabMisc);
 
         <#if (data.damageCount!0) != 0>
