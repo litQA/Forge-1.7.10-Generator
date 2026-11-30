@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.3-1.0.1.14-beta
+
+### Changes
+- Kept local release staging details out of distributed plugin documentation
+  and source.
+
 ## 2026.3-1.0.1.13-beta
 
 ### New Content
