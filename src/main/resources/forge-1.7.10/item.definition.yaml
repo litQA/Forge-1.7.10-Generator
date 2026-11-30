@@ -1,0 +1,29 @@
+templates:
+  - template: item/item.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/item/@NAMEItem.java"
+
+base_types:
+  - item
+
+# This first batch supports only the plain Item surface. Advanced item models,
+# inventories, procedures, food, music discs and combat behavior stay hidden
+# until their 1.7.10 implementations exist.
+field_exclusions: [creativeTabs, guiTexture, customProperties, states, animations,
+                   immuneToFire, isPiglinCurrency, repairItems, glowCondition,
+                   guiBoundTo, openGUIOnRightClick, inventorySize, inventoryStackSize,
+                   onCrafted, onEntityHitWith, onItemInInventoryTick, onItemInUseTick,
+                   onStoppedUsing, onEntitySwing, onDroppedByPlayer, onFinishUsingItem,
+                   everyTickWhileUsing, onItemEntityDestroyed, enableRanged,
+                   shootConstantly, rangedItemChargesPower, projectile,
+                   projectileDisableAmmoCheck, onRangedItemUsed, rangedUseCondition,
+                   eatResultItem, providedBannerPatterns, attributeModifiers,
+                   musicDiscLengthInTicks, musicDiscAnalogOutput,
+                   isFood, nutritionalValue, saturation, isMeat, isAlwaysEdible,
+                   isMusicDisc, musicDiscMusic, musicDiscDescription,
+                   toolType, enableMeleeDamage, damageVsEntity, attackSpeed,
+                   useDuration, animation, onRightClickedOnBlock, onRightClickedInAir,
+                   onItemUseFirst]
+
+localizationkeys:
+  - key: item.@modid.@registryname.name
+    mapto: name

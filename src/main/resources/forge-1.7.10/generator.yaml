@@ -1,0 +1,28 @@
+name: Forge for @minecraft (@buildfileversion)
+status: dev
+buildfileversion: 1.7.10-10.13.4.1614
+
+gradle:
+  run_client: runClient
+  run_server: runServer
+  export_file: "build/libs/modid-1.0.jar"
+
+source_root: "@WORKSPACEROOT/src/main/java"
+res_root: "@WORKSPACEROOT/src/main/resources"
+mod_assets_root: "@RESROOT/assets/@modid"
+item_textures_dir: "@MODASSETSROOT/textures/items"
+
+base_templates:
+  - template: modbase/mod.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/@JavaModName.java"
+  - template: modbase/mcmod.info.ftl
+    writer: json
+    name: "@RESROOT/mcmod.info"
+  - template: elementinits/items.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameItems.java"
+    condition: "${(types.items![])?has_content}"
+
+language_file:
+  format: keyvalue
+  root_folder: "@MODASSETSROOT/lang/"
+  langfile_name: "@langname.lang"
