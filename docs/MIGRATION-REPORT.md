@@ -1,6 +1,6 @@
 # Migration Report
 
-Version: 2026.3-1.0.0.1-beta
+Version: 2026.3-1.0.1.13-beta
 
 ## Scope
 
@@ -31,6 +31,8 @@ First A-batch vertical slice for the Forge 1.7.10 generator:
   item class and `mcmod.info` from a mock workspace model.
 - The plugin archive contains `plugin.json` and the `forge-1.7.10` generator
   resources.
+- The local QA workflow copies the plugin archive to the MCreator plugins folder
+  and the external QA archive.
 - Real MCreator workspace creation and client launch still need to be tested on
   the target machine.
 
