@@ -26,6 +26,8 @@ public class ${JavaModName}Tabs {
     public static void load() {
         <#list types.tabs as tab>
         TAB_${tab.getModElement().getRegistryNameUpper()} = new CreativeTabs("${modid}.${tab.getModElement().getRegistryName()}") {
+            private final Item tabIcon = (${mappedMCItemToItemStackCode(tab.icon)}).getItem();
+
             <#if tab.showSearch>
             @Override
             @SideOnly(Side.CLIENT)
@@ -43,7 +45,7 @@ public class ${JavaModName}Tabs {
             @Override
             @SideOnly(Side.CLIENT)
             public Item getTabIconItem() {
-                return (${mappedMCItemToItemStackCode(tab.icon)}).getItem();
+                return tabIcon;
             }
         };
         </#list>

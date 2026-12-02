@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.3-1.0.5.18-beta
+
+### Fixes
+- Cache the creative-tab icon item instead of allocating an `ItemStack` every
+  time `getTabIconItem` is called.
+
 ## 2026.3-1.0.4.17-beta
 
 ### New Content
