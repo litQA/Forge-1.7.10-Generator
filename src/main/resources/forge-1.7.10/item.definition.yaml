@@ -5,10 +5,10 @@ templates:
 base_types:
   - item
 
-# This first batch supports only the plain Item surface. Advanced item models,
-# inventories, procedures, food, music discs and combat behavior stay hidden
+# This batch supports the plain Item and ItemFood surfaces. Advanced item
+# models, inventories, procedures, music discs and combat behavior stay hidden
 # until their 1.7.10 implementations exist.
-field_exclusions: [creativeTabs, guiTexture, customProperties, states, animations,
+field_exclusions: [guiTexture, customProperties, states, animations,
                    renderType, customModelName, recipeRemainder, destroyAnyBlock,
                    stayInGridWhenCrafting, damageOnCrafting, specialInformation,
                    immuneToFire, isPiglinCurrency, repairItems, glowCondition,
@@ -20,7 +20,6 @@ field_exclusions: [creativeTabs, guiTexture, customProperties, states, animation
                    projectileDisableAmmoCheck, onRangedItemUsed, rangedUseCondition,
                    eatResultItem, providedBannerPatterns, attributeModifiers,
                    musicDiscLengthInTicks, musicDiscAnalogOutput,
-                   isFood, nutritionalValue, saturation, isMeat, isAlwaysEdible,
                    isMusicDisc, musicDiscMusic, musicDiscDescription,
                    toolType, enableMeleeDamage, damageVsEntity, attackSpeed,
                    useDuration, animation, onRightClickedOnBlock, onRightClickedInAir,

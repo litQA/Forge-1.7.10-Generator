@@ -1,0 +1,171 @@
+# Minimal Forge 1.7.10 block/item mappings for creative tab icons.
+# More entries can be added as elements start using them; unknown entries fall
+# back to Items.apple instead of producing invalid Java.
+_default:
+  - Items.apple
+  - "apple"
+_mcreator_prefix: "CUSTOM:"
+
+Blocks.STONE:
+  - Blocks.stone
+  - "stone"
+Blocks.DIRT:
+  - Blocks.dirt
+  - "dirt"
+Blocks.GRASS:
+  - Blocks.grass
+  - "grass"
+Blocks.COBBLESTONE:
+  - Blocks.cobblestone
+  - "cobblestone"
+Blocks.PLANKS:
+  - Blocks.planks
+  - "planks"
+Blocks.SAND:
+  - Blocks.sand
+  - "sand"
+Blocks.GRAVEL:
+  - Blocks.gravel
+  - "gravel"
+Blocks.LOG:
+  - Blocks.log
+  - "log"
+Blocks.LEAVES:
+  - Blocks.leaves
+  - "leaves"
+Blocks.GLASS:
+  - Blocks.glass
+  - "glass"
+Blocks.GLOWSTONE:
+  - Blocks.glowstone
+  - "glowstone"
+Blocks.OBSIDIAN:
+  - Blocks.obsidian
+  - "obsidian"
+Blocks.CRAFTING_TABLE:
+  - Blocks.crafting_table
+  - "crafting_table"
+Blocks.FURNACE:
+  - Blocks.furnace
+  - "furnace"
+Blocks.CHEST:
+  - Blocks.chest
+  - "chest"
+Blocks.TNT:
+  - Blocks.tnt
+  - "tnt"
+Blocks.BRICK_BLOCK:
+  - Blocks.brick_block
+  - "brick_block"
+Blocks.STONEBRICK:
+  - Blocks.stonebrick
+  - "stonebrick"
+Blocks.NETHERRACK:
+  - Blocks.netherrack
+  - "netherrack"
+Blocks.SOUL_SAND:
+  - Blocks.soul_sand
+  - "soul_sand"
+Blocks.END_STONE:
+  - Blocks.end_stone
+  - "end_stone"
+Blocks.WOOL:
+  - Blocks.wool
+  - "wool"
+Blocks.IRON_BLOCK:
+  - Blocks.iron_block
+  - "iron_block"
+Blocks.GOLD_BLOCK:
+  - Blocks.gold_block
+  - "gold_block"
+Blocks.DIAMOND_BLOCK:
+  - Blocks.diamond_block
+  - "diamond_block"
+Blocks.EMERALD_BLOCK:
+  - Blocks.emerald_block
+  - "emerald_block"
+Blocks.LAPIS_BLOCK:
+  - Blocks.lapis_block
+  - "lapis_block"
+Blocks.REDSTONE_BLOCK:
+  - Blocks.redstone_block
+  - "redstone_block"
+
+Items.APPLE:
+  - Items.apple
+  - "apple"
+Items.STICK:
+  - Items.stick
+  - "stick"
+Items.DIAMOND:
+  - Items.diamond
+  - "diamond"
+Items.IRON_INGOT:
+  - Items.iron_ingot
+  - "iron_ingot"
+Items.GOLD_INGOT:
+  - Items.gold_ingot
+  - "gold_ingot"
+Items.REDSTONE:
+  - Items.redstone
+  - "redstone"
+Items.COAL:
+  - Items.coal
+  - "coal"
+Items.EMERALD:
+  - Items.emerald
+  - "emerald"
+Items.ENDER_PEARL:
+  - Items.ender_pearl
+  - "ender_pearl"
+Items.BLAZE_ROD:
+  - Items.blaze_rod
+  - "blaze_rod"
+Items.ARROW:
+  - Items.arrow
+  - "arrow"
+Items.BREAD:
+  - Items.bread
+  - "bread"
+Items.PORKCHOP:
+  - Items.porkchop
+  - "porkchop"
+Items.COOKED_PORKCHOP:
+  - Items.cooked_porkchop
+  - "cooked_porkchop"
+Items.GOLDEN_APPLE:
+  - Items.golden_apple
+  - "golden_apple"
+Items.IRON_PICKAXE:
+  - Items.iron_pickaxe
+  - "iron_pickaxe"
+Items.DIAMOND_SWORD:
+  - Items.diamond_sword
+  - "diamond_sword"
+Items.IRON_SWORD:
+  - Items.iron_sword
+  - "iron_sword"
+Items.CAKE:
+  - Items.cake
+  - "cake"
+Items.BUCKET:
+  - Items.bucket
+  - "bucket"
+Items.WATER_BUCKET:
+  - Items.water_bucket
+  - "water_bucket"
+Items.LAVA_BUCKET:
+  - Items.lava_bucket
+  - "lava_bucket"
+Items.MILK_BUCKET:
+  - Items.milk_bucket
+  - "milk_bucket"
+Items.BOAT:
+  - Items.boat
+  - "boat"
+Items.MINECART:
+  - Items.minecart
+  - "minecart"
+Items.COMPASS:
+  - Items.compass
+  - "compass"

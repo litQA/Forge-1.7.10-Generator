@@ -49,20 +49,47 @@ public final class RenderSmoke {
         data.put("stackSize", 16);
         data.put("damageCount", 0);
         data.put("enchantability", 10);
+        data.put("isFood", true);
+        data.put("nutritionalValue", 4);
+        data.put("saturation", 0.6);
+        data.put("isMeat", false);
+        data.put("isAlwaysEdible", true);
+        data.put("material", "rock");
+        data.put("hardness", 2.0);
+        data.put("resistance", 10.0);
+        data.put("soundOnStep", "stone");
+        data.put("unbreakable", false);
+        data.put("harvestTool", "pickaxe");
+        data.put("harvestLevel", 0);
+        data.put("lightOpacity", 0);
         data.put("texture", new Texture());
+        List<Object> creativeTabs = new ArrayList<>();
+        creativeTabs.add(new TabValue("MISC"));
+        creativeTabs.add(new TabValue("CUSTOM:ruby_tab"));
+        data.put("creativeTabs", creativeTabs);
         root.put("data", data);
+        root.put("generator", new Generator());
 
         List<ItemWrapper> items = new ArrayList<>();
         items.add(new ItemWrapper());
+        List<TabWrapper> tabs = new ArrayList<>();
+        tabs.add(new TabWrapper());
+        List<BlockWrapper> blocks = new ArrayList<>();
+        blocks.add(new BlockWrapper());
         Map<String, Object> types = new HashMap<>();
         types.put("items", items);
+        types.put("tabs", tabs);
+        types.put("blocks", blocks);
         root.put("types", types);
 
         Files.createDirectories(output);
         render(configuration, root, "modbase/mod.java.ftl", output.resolve("TestMod.java"));
         render(configuration, root, "modbase/mcmod.info.ftl", output.resolve("mcmod.info"));
         render(configuration, root, "elementinits/items.java.ftl", output.resolve("TestModItems.java"));
+        render(configuration, root, "elementinits/tabs.java.ftl", output.resolve("TestModTabs.java"));
+        render(configuration, root, "elementinits/blocks.java.ftl", output.resolve("TestModBlocks.java"));
         render(configuration, root, "item/item.java.ftl", output.resolve("RubyItem.java"));
+        render(configuration, root, "block/block.java.ftl", output.resolve("RubyBlock.java"));
 
         System.out.println("RENDER SMOKE PASSED: " + output.toAbsolutePath());
     }
@@ -135,17 +162,99 @@ public final class RenderSmoke {
         }
     }
 
+    public static final class BlockWrapper {
+        public ModElement getModElement() {
+            return new ModElement("ruby_block", "Ruby");
+        }
+    }
+
+    public static final class TabWrapper {
+        public ModElement getModElement() {
+            return new ModElement("ruby_tab", "Ruby Tab");
+        }
+
+        public boolean isShowSearch() {
+            return true;
+        }
+
+        public ItemValue getIcon() {
+            return new ItemValue("Items.APPLE", "Items.apple");
+        }
+    }
+
+    public static final class TabValue {
+        private final String value;
+
+        public TabValue(String value) {
+            this.value = value;
+        }
+
+        public String getUnmappedValue() {
+            return value;
+        }
+
+        public String getMappedValue(int index) {
+            return index == 0 ? value : "";
+        }
+    }
+
+    public static final class ItemValue {
+        private final String unmapped;
+        private final String mapped;
+
+        public ItemValue(String unmapped, String mapped) {
+            this.unmapped = unmapped;
+            this.mapped = mapped;
+        }
+
+        public String getUnmappedValue() {
+            return unmapped;
+        }
+
+        public String getMappedValue(int index) {
+            return index == 0 ? mapped : "";
+        }
+    }
+
+    public static final class Generator {
+        public String map(String value, String mapping) {
+            if ("materials".equals(mapping)) {
+                return value;
+            }
+            if ("stepsounds".equals(mapping)) {
+                return "soundTypeStone";
+            }
+            return "CreativeTabs.tabMisc";
+        }
+
+        public String getRegistryNameFromFullName(String value) {
+            return value.replace("CUSTOM:", "");
+        }
+    }
+
     public static final class ModElement {
+        private final String registryName;
+        private final String name;
+
+        public ModElement() {
+            this("ruby", "Ruby");
+        }
+
+        public ModElement(String registryName, String name) {
+            this.registryName = registryName;
+            this.name = name;
+        }
+
         public String getRegistryName() {
-            return "ruby";
+            return registryName;
         }
 
         public String getRegistryNameUpper() {
-            return "RUBY";
+            return registryName.toUpperCase(java.util.Locale.ROOT);
         }
 
         public String getName() {
-            return "Ruby";
+            return name;
         }
     }
 }

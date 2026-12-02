@@ -1,0 +1,8 @@
+# Creative tab element for Forge 1.7.10.
+# The tabs are rendered by templates/elementinits/tabs.java.ftl.
+localizationkeys:
+  - key: itemGroup.@modid.@registryname
+    mapto: name
+
+# 1.7.10 has no way to hide a creative tab title.
+field_exclusions: [hideTitle]

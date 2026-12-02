@@ -19,8 +19,14 @@ public class ${JavaModName} {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        <#if (types.tabs![])?has_content>
+        ${package}.init.${JavaModName}Tabs.load();
+        </#if>
         <#if (types.items![])?has_content>
         ${package}.init.${JavaModName}Items.init();
+        </#if>
+        <#if (types.blocks![])?has_content>
+        ${package}.init.${JavaModName}Blocks.init();
         </#if>
     }
 }

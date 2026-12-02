@@ -11,6 +11,7 @@ source_root: "@WORKSPACEROOT/src/main/java"
 res_root: "@WORKSPACEROOT/src/main/resources"
 mod_assets_root: "@RESROOT/assets/@modid"
 item_textures_dir: "@MODASSETSROOT/textures/items"
+block_textures_dir: "@MODASSETSROOT/textures/blocks"
 
 base_templates:
   - template: modbase/mod.java.ftl
@@ -18,11 +19,18 @@ base_templates:
   - template: modbase/mcmod.info.ftl
     writer: json
     name: "@RESROOT/mcmod.info"
+  - template: elementinits/tabs.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameTabs.java"
+    condition: "${(types.tabs![])?has_content}"
   - template: elementinits/items.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameItems.java"
     condition: "${(types.items![])?has_content}"
+  - template: elementinits/blocks.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameBlocks.java"
+    condition: "${(types.blocks![])?has_content}"
 
 language_file:
   format: keyvalue
   root_folder: "@MODASSETSROOT/lang/"
-  langfile_name: "@langname.lang"
+  # 1.7.10 requests en_US.lang and zh_CN.lang; @lang_NAME uppercases the region.
+  langfile_name: "@lang_NAME.lang"

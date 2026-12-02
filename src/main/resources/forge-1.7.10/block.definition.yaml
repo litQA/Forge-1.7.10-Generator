@@ -1,0 +1,23 @@
+templates:
+  - template: block/block.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/block/@NAMEBlock.java"
+
+base_types:
+  - block
+
+# The first block batch intentionally supports only a plain full cube. Tile
+# entities, inventories, GUIs and per-tick callbacks stay hidden until their
+# 1.7.10 implementations exist.
+field_exclusions: [isNotColidable, hasTransparency, isFullCube, boundingBox,
+                   renderType, customModelName, tileEntity, inventory,
+                   inventorySize, inventoryStackSize, guiBoundTo,
+                   openGUIOnRightClick, onBlockRightClicked, onBlockAdded,
+                   onNeighbourBlockChanges, onBlockDestroyedByPlayer,
+                   onBlockDestroyedByExplosion, onEntityWalk, onEntityCollides,
+                   onBlockPlacedBy, onBlockActivated, onBlockClicked,
+                   onRandomTick, onBlockTick, onBlockHarvested, isReplaceable,
+                   isFluid, useDrops, drop, colour]
+
+localizationkeys:
+  - key: tile.@modid.@registryname.name
+    mapto: name

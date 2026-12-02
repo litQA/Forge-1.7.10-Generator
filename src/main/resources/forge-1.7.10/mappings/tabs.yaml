@@ -1,0 +1,15 @@
+# Forge 1.7.10 creative tabs.
+# Custom tabs are resolved by utils/creativeTabs.ftl as fields of the generated Tabs class.
+_default: CreativeTabs.tabMisc
+BUILDING_BLOCKS: CreativeTabs.tabBlock
+DECORATIONS: CreativeTabs.tabDecorations
+REDSTONE: CreativeTabs.tabRedstone
+TRANSPORTATION: CreativeTabs.tabTransport
+MISC: CreativeTabs.tabMisc
+FOOD: CreativeTabs.tabFood
+TOOLS: CreativeTabs.tabTools
+COMBAT: CreativeTabs.tabCombat
+BREWING: CreativeTabs.tabBrewing
+MATERIALS: CreativeTabs.tabMaterials
+# 1.7.10 has no operator-items tab; use the search tab as the closest match.
+OP_BLOCKS: CreativeTabs.tabAllSearch

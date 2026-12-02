@@ -1,0 +1,13 @@
+stone: soundTypeStone
+wood: soundTypeWood
+gravel: soundTypeGravel
+grass: soundTypeGrass
+sand: soundTypeSand
+cloth: soundTypeCloth
+glass: soundTypeGlass
+metal: soundTypeMetal
+snow: soundTypeSnow
+ladder: soundTypeLadder
+anvil: soundTypeAnvil
+slime: soundTypeSlime
+piston: soundTypePiston

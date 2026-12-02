@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.3-1.0.4.17-beta
+
+### New Content
+- Added creative tabs with custom icons and optional search bars.
+- Added food item fields: nutrition, saturation, meat and always-edible.
+- Added a plain full-cube block with material, texture, hardness, resistance,
+  step sound, creative tabs, harvest tool/level, light opacity and unbreakable
+  options.
+- Added the `tile.<modid>.<registryname>.name` localization key and the
+  `en_US.lang` resource name required by 1.7.10.
+
+### Fixes
+- Localized items now generate into `assets/<modid>/lang/en_US.lang` instead of
+  the lower-case `en_us.lang`, which 1.7.10 does not load.
+
 ## 2026.3-1.0.3.16-beta
 
 ### Build System
