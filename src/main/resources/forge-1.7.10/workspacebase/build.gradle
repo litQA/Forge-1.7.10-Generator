@@ -1,31 +1,46 @@
-buildscript {
-    repositories {
-        maven { url = "https://maven.minecraftforge.net/" }
-        maven { url = "https://files.minecraftforge.net/maven" }
-        maven { url = "https://repo.maven.apache.org/maven2/" }
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '1.2-SNAPSHOT', changing: true
-    }
+plugins {
+    id 'java'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.6'
 }
-
-apply plugin: 'forge'
 
 version = '1.0'
 group = 'com.example.modid'
-archivesBaseName = 'modid'
+base {
+    archivesName = 'modid'
+}
 
-sourceCompatibility = '1.8'
-targetCompatibility = '1.8'
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
 
 minecraft {
-    version = '1.7.10-10.13.4.1614-1.7.10'
-    runDir = 'run'
+    mcVersion = '1.7.10'
+    mcpMappingChannel = 'stable'
+    mcpMappingVersion = '12'
+    username = 'Developer'
+    javaCompatibilityVersion = 8
 }
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'MinecraftForge'
+        url = uri('https://maven.minecraftforge.net/')
+    }
 }
 
 dependencies {
+    // Forge Maven publishes the 1.7.10 development artifact with a userdev classifier.
+    implementation rfg.deobf('net.minecraftforge:forge:1.7.10-10.13.4.1614-1.7.10:userdev@jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// mcreator.gradle is written by MCreator before Gradle is invoked.
+if (file('mcreator.gradle').exists()) {
+    apply from: 'mcreator.gradle'
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.3-1.0.2.15-beta
+
+### Build System
+- Switched the generated 1.7.10 workspace from ForgeGradle 1.2/Gradle 4.4.1
+  to RetroFuturaGradle 2.0.6/Gradle 9.9.2.
+- The workspace runs Gradle on MCreator's modern JDK while compiling the mod
+  with a Java 8 toolchain, detected locally or provisioned by Foojay.
+
 ## 2026.3-1.0.1.13-beta
 
 ### New Content
