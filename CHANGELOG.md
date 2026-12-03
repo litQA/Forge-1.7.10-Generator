@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.0.6.19-beta
+
+### Fixes
+- Map MCreator's upper-case step-sound values (`GROUND`, `STONE`, ...) to the
+  real 1.7.10 `Block.soundType*` fields, fixing generated blocks that referenced
+  the non-existent `Block.GROUND`.
+
 ## 2026.3-1.0.5.18-beta
 
 ### Fixes

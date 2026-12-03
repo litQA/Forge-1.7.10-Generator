@@ -57,7 +57,7 @@ public final class RenderSmoke {
         data.put("material", "rock");
         data.put("hardness", 2.0);
         data.put("resistance", 10.0);
-        data.put("soundOnStep", "stone");
+        data.put("soundOnStep", "GROUND");
         data.put("unbreakable", false);
         data.put("harvestTool", "pickaxe");
         data.put("harvestLevel", 0);
@@ -222,7 +222,7 @@ public final class RenderSmoke {
                 return value;
             }
             if ("stepsounds".equals(mapping)) {
-                return "soundTypeStone";
+                return "GROUND".equals(value) ? "soundTypeGravel" : "soundTypeStone";
             }
             return "CreativeTabs.tabMisc";
         }
