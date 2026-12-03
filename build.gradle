@@ -52,47 +52,12 @@ tasks.named('processResources') {
 // The plugin archive is a zip that holds plugin.json and the generator folders.
 // The export name is intentionally fixed so that released builds always replace
 // the same file in the MCreator plugins folder.
-def pluginArchive = layout.buildDirectory.file("dist/generator-forge-${mcVersion}.zip")
-def mcreatorPluginsDir = new File(rootProject.projectDir.parentFile, 'apps/MCreator20263/plugins')
-// The QA archive is grouped by MCreator release line (2026.3), not by build number.
-def mcreatorSeries = mcreatorVersion.split('\\.')[0..1].join('.')
-// Project-local QA destination; this build script is not shipped in the plugin ZIP.
-def qaArchiveDir = new File(
-        project.findProperty('qaArchiveDir')
-                ?: "B:/QA/Documents/我的世界Minecraft/创建的Mcreator插件/${mcreatorSeries}"
-)
-
 tasks.named('jar', Jar) {
-    archiveFileName = pluginArchive.get().asFile.name
+    archiveFileName = "generator-forge-${mcVersion}.zip"
     destinationDirectory = layout.buildDirectory.dir('dist')
     includeEmptyDirs = false
     preserveFileTimestamps = false
     reproducibleFileOrder = true
-    dependsOn tasks.named('check')
-    finalizedBy 'syncPlugin'
-}
-
-tasks.register('syncPlugin') {
-    group = 'build'
-    description = 'Copies the built plugin ZIP to MCreator plugins and the QA archive.'
-    onlyIf {
-        tasks.named('jar', Jar).get().state.failure == null && pluginArchive.get().asFile.isFile()
-    }
-    doLast {
-        def zip = pluginArchive.get().asFile
-        [mcreatorPluginsDir, qaArchiveDir].each { destination ->
-            if (destination.parentFile?.exists()) {
-                destination.mkdirs()
-                copy {
-                    from zip
-                    into destination
-                }
-                logger.lifecycle("Synchronized ${zip.name} to ${destination}")
-            } else {
-                logger.warn("Skipping plugin sync; destination parent is missing: ${destination.parentFile}")
-            }
-        }
-    }
 }
 
 tasks.register('validateGenerator', JavaExec) {

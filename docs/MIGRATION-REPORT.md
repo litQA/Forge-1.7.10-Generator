@@ -1,6 +1,6 @@
 # Migration Report
 
-Version: 2026.3-1.0.6.19-beta
+Version: 2026.3-1.0.7.20-beta
 
 ## Scope
 
@@ -30,8 +30,7 @@ Second A-batch vertical slice for the Forge 1.7.10 generator:
 
 ## Verification
 
-- `gradle check jar` passes; the `jar` task synchronizes the archive to the
-  MCreator plugins folder and the project QA archive.
+- `gradle check jar` passes and produces the plugin archive.
 - A temporary RFG 1.7.10 workspace resolves and builds with Gradle 9.9.2
   running on Java 25 and a Java 8 toolchain; `reobfJar` produces
   `build/libs/modid-1.0.jar`.
